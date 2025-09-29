@@ -1,0 +1,61 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+// Function prototypes for calculator operations
+float add(float a, float b) {
+    return a + b;
+}
+
+float subtract(float a, float b) {
+    return a - b;
+}
+
+float multiply(float a, float b) {
+    return a * b;
+}
+
+float divide(float a, float b) {
+    if (b == 0) {
+        printf("Error: Division by zero is not allowed.\n");
+        exit(1); // Exit the program with an error
+    }
+    return a / b;
+}
+
+int main() {
+    // Array of function pointers for calculator operations
+    float (*operations[4])(float, float) = {add, subtract, multiply, divide};
+
+    int choice;
+    float num1, num2, result;
+
+    // Display menu
+    printf("Simple Calculator using Function Pointers\n");
+    printf("1. Addition (+)\n");
+    printf("2. Subtraction (-)\n");
+    printf("3. Multiplication (*)\n");
+    printf("4. Division (/)\n");
+    printf("Enter your choice (1-4): ");
+    
+    // Input validation for choice
+    if (scanf("%d", &choice) != 1 || choice < 1 || choice > 4) {
+        printf("Invalid choice. Please enter a number between 1 and 4.\n");
+        return 1;
+    }
+
+    // Input two numbers
+    printf("Enter two numbers: ");
+    if (scanf("%f %f", &num1, &num2) != 2) {
+        printf("Invalid input. Please enter valid numbers.\n");
+        return 1;
+    }
+
+    // Call the appropriate function using the function pointer array
+    result = operations[choice - 1](num1, num2);
+
+    // Display the result
+    const char *operationSymbols[] = {"+", "-", "*", "/"};
+    printf("Result of %.2f %s %.2f = %.2f\n", num1, operationSymbols[choice - 1], num2, result);
+
+    return 0;
+}
